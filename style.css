@@ -14,11 +14,13 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:12p
 border-radius:999px;padding:4px 14px;cursor:pointer;min-height:36px}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .hero{text-align:center;padding:48px 0 24px}
-.orb{width:220px;height:220px;margin:0 auto 32px;border-radius:50%;background:var(--orb);display:grid;place-items:center;
-box-shadow:0 0 0 18px rgba(255,255,255,.35),0 0 80px 30px rgba(255,255,255,.7);animation:breathe 6s ease-in-out infinite}
-.orb span{font-size:30px;letter-spacing:.08em}
-@keyframes breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.orb{animation:none}}
+.orb{position:relative;width:250px;height:240px;margin:0 auto 32px;display:grid;place-items:center}
+.orb::before,.orb::after{content:"";position:absolute;left:50%;top:50%;background:var(--orb);animation:breathe ease-in-out infinite alternate}
+.orb::before{width:250px;height:240px;margin:-120px 0 0 -125px;opacity:.55;border-radius:47% 53% 44% 56%/52% 45% 55% 48%;animation-duration:5s;filter:drop-shadow(0 0 40px rgba(255,255,255,.7))}
+.orb::after{width:216px;height:206px;margin:-103px 0 0 -108px;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;animation-duration:4s}
+.orb span{position:relative;z-index:1;font-size:30px;letter-spacing:.08em}
+@keyframes breathe{from{transform:scale(.94)}to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.orb::before,.orb::after{animation:none}}
 h1{font-size:clamp(26px,6vw,34px);font-weight:500;margin:0 0 12px;line-height:1.4;text-wrap:balance}
 h2{font-size:22px;font-weight:500;margin:40px 0 8px}
 h3{font-size:18px;font-weight:600;margin:28px 0 4px}
