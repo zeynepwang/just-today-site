@@ -116,3 +116,30 @@
     new IntersectionObserver(function(es){visible=es[0].isIntersecting;tick()},{threshold:.4}).observe(show_);
   }
 })();
+
+// Who it's for: tabs
+(function(){
+  var list=document.querySelector(".who-tabs");
+  if(!list)return;
+  var tabs=[].slice.call(list.querySelectorAll('[role="tab"]'));
+  function select(t,focus){
+    tabs.forEach(function(b){
+      var on=b===t, p=document.getElementById(b.getAttribute("aria-controls"));
+      b.setAttribute("aria-selected",String(on));
+      b.tabIndex=on?0:-1;
+      if(on&&p.hidden){p.hidden=false;p.classList.remove("enter");void p.offsetWidth;p.classList.add("enter")}
+      else if(!on)p.hidden=true;
+    });
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,k){
+    t.addEventListener("click",function(){select(t)});
+    t.addEventListener("keydown",function(e){
+      var n=null;
+      if(e.key==="ArrowRight"||e.key==="ArrowDown")n=(k+1)%tabs.length;
+      else if(e.key==="ArrowLeft"||e.key==="ArrowUp")n=(k-1+tabs.length)%tabs.length;
+      else if(e.key==="Home")n=0; else if(e.key==="End")n=tabs.length-1;
+      if(n!==null){e.preventDefault();select(tabs[n],true)}
+    });
+  });
+})();
