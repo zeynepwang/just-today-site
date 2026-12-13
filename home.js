@@ -51,6 +51,16 @@
     }
   }
   var follow=true, ownScroll=0;
+  // Wide screens: the step in the middle of the window is the one shown; no autoplay
+  var wide=window.matchMedia("(min-width: 760px)"), scrolly=wide.matches;
+  if("IntersectionObserver" in window){
+    var mid=new IntersectionObserver(function(es){
+      if(!scrolly)return;
+      es.forEach(function(e){if(e.isIntersecting){follow=false;show(btns.indexOf(e.target.querySelector("button")));follow=true}});
+    },{rootMargin:"-50% 0px -50% 0px"});
+    btns.forEach(function(b){mid.observe(b.parentNode)});
+  }
+  wide.addEventListener("change",function(){scrolly=wide.matches;tick()});
   function pick(n,scrollStrip){stopped=true;follow=scrollStrip;show(n);follow=true;tick()}
 
   // Swipe the phone screen left or right to go to the next or previous step
@@ -78,13 +88,16 @@
   },{passive:true});
   function tick(){
     clearTimeout(timer);
-    var run=!stopped&&visible&&!paused;
+    var run=!scrolly&&!stopped&&visible&&!paused;
     steps.classList.remove("auto");void steps.offsetWidth; // restart the progress line
     if(run)steps.classList.add("auto");
     if(run)timer=setTimeout(function(){show(cur+1);tick()},STEP);
   }
   btns.forEach(function(b,k){
-    b.addEventListener("click",function(){pick(k,true)});
+    b.addEventListener("click",function(){
+      if(scrolly){b.parentNode.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});return}
+      pick(k,true);
+    });
   });
   var show_=document.querySelector(".show");
   show_.addEventListener("pointerenter",function(){paused=true;tick()});

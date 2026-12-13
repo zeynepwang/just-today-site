@@ -126,3 +126,16 @@ transition:background-color .25s ease,border-color .25s ease,transform .2s cubic
 .phone{--w:min(250px,64vw)}
 }
 .card .ico svg{display:block;width:26px;height:26px}
+/* wide screens: the phone stays put and the steps follow the scroll */
+.for-wide{display:none}
+@media (min-width:760px){
+.for-touch{display:none}.for-wide{display:inline}
+.show{align-items:start}
+.phone{position:sticky;top:max(24px,calc(50vh - var(--w) * 1.12))}
+.steps{gap:0;padding:calc(50vh - 80px) 0}
+.steps li{min-height:44vh;display:flex;align-items:center}
+.steps button{opacity:.45;transition:opacity .35s ease,background-color .25s ease,border-color .25s ease,transform .2s cubic-bezier(.22,1,.36,1)}
+.steps button[aria-pressed="true"]{opacity:1}
+.steps strong{font-size:20px}
+.steps .txt{font-size:15px}
+}
