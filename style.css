@@ -80,10 +80,16 @@ html[lang="zh-Hant"] [data-l="zh"],html[lang="en"] [data-l="en"]{display:revert}
 .how h2{font-size:clamp(24px,5vw,30px);margin:0 0 6px}
 .show{display:grid;gap:32px;margin-top:36px;align-items:center}
 @media (min-width:760px){.show{grid-template-columns:300px 1fr;gap:48px;width:min(880px,calc(100vw - 44px));margin-left:50%;transform:translateX(-50%)}}
-.phone{position:relative;width:min(280px,72vw);aspect-ratio:600/1304;margin:0 auto;padding:9px;border-radius:46px;background:rgba(255,255,255,.75);
-box-shadow:0 30px 60px -30px rgba(63,69,88,.45),inset 0 0 0 1px rgba(255,255,255,.9);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.phone{--w:min(280px,72vw);position:relative;width:var(--w);margin:0 auto;padding:calc(var(--w)*.034);border-radius:calc(var(--w)*.175);background:#0b0b0d;touch-action:pan-y;
+box-shadow:0 0 0 1.5px #6b6d73,0 0 0 3px #2c2d31,0 34px 60px -28px rgba(40,44,60,.55);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.phone::before{content:"";position:absolute;z-index:2;left:50%;top:calc(var(--w)*.058);width:calc(var(--w)*.267);height:calc(var(--w)*.079);transform:translateX(-50%);border-radius:999px;background:#000}
+.phone::after{content:"";position:absolute;right:-4px;top:28%;width:3px;height:13%;border-radius:0 2px 2px 0;background:#4a4c52}
+.phone .hw,.phone .hw::before,.phone .hw::after{position:absolute;left:-4px;width:3px;border-radius:2px 0 0 2px;background:#4a4c52}
+.phone .hw{top:17%;height:4.5%}
+.phone .hw::before,.phone .hw::after{content:"";left:0;height:160%}
+.phone .hw::before{top:260%}.phone .hw::after{top:470%}
 @media (hover:hover){.phone:hover{transform:translateY(-6px) rotate(-1deg)}}
-.screens{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#E9E3EA}
+.screens{position:relative;width:100%;aspect-ratio:1320/2868;border-radius:calc(var(--w)*.14);overflow:hidden;background:#E9E3EA}
 .screens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
 .screens img.on{opacity:1;transform:none}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -118,5 +124,5 @@ transition:background-color .25s ease,border-color .25s ease,transform .2s cubic
 .steps::-webkit-scrollbar{display:none}
 .steps li{flex:0 0 min(240px,70vw);scroll-snap-align:center}
 .steps button{height:100%;background:rgba(255,255,255,.35)}
-.phone{width:min(250px,64vw)}
+.phone{--w:min(250px,64vw)}
 }

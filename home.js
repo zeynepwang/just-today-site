@@ -55,11 +55,38 @@
       });
     });
     // on phones the steps are a sideways strip: keep the current one in view without moving the page
-    if(steps.scrollWidth>steps.clientWidth){
+    if(follow!==false&&steps.scrollWidth>steps.clientWidth){
       var b=btns[cur].parentNode;
+      ownScroll=Date.now()+700;
       steps.scrollTo({left:b.offsetLeft-(steps.clientWidth-b.offsetWidth)/2,behavior:reduce?"auto":"smooth"});
     }
   }
+  var follow=true, ownScroll=0;
+  function pick(n,scrollStrip){stopped=true;follow=scrollStrip;show(n);follow=true;tick()}
+
+  // Swipe the phone screen left or right to go to the next or previous step
+  var phone=document.querySelector(".phone"), sx=null, sy=0;
+  phone.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  phone.addEventListener("touchend",function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){
+      var n=Math.max(0,Math.min(btns.length-1,cur+(dx<0?1:-1)));
+      if(n!==cur)pick(n,true);
+    }
+  });
+
+  // Swiping the strip of steps picks the one that lands in the middle
+  var settle=null;
+  steps.addEventListener("scroll",function(){
+    if(steps.scrollWidth<=steps.clientWidth||Date.now()<ownScroll)return;
+    clearTimeout(settle);
+    settle=setTimeout(function(){
+      var mid=steps.scrollLeft+steps.clientWidth/2, best=0, d=1e9;
+      btns.forEach(function(b,k){var li=b.parentNode, c=li.offsetLeft+li.offsetWidth/2;if(Math.abs(c-mid)<d){d=Math.abs(c-mid);best=k}});
+      if(best!==cur)pick(best,false);
+    },140);
+  },{passive:true});
   function tick(){
     clearTimeout(timer);
     var run=!stopped&&visible&&!paused;
@@ -68,7 +95,7 @@
     if(run)timer=setTimeout(function(){show(cur+1);tick()},STEP);
   }
   btns.forEach(function(b,k){
-    b.addEventListener("click",function(){stopped=true;show(k);tick()});
+    b.addEventListener("click",function(){pick(k,true)});
   });
   var show_=document.querySelector(".show");
   show_.addEventListener("pointerenter",function(){paused=true;tick()});
