@@ -15,7 +15,7 @@
     rev.forEach(function(el){io.observe(el)});
   }else rev.forEach(function(el){el.classList.add("in")});
 
-  // Orb: tap for another phrase, drifts a little toward the pointer
+  // Orb: tap for another phrase
   var orb=document.querySelector(".orb");
   if(orb){
     var i=0;
@@ -27,17 +27,6 @@
         setTimeout(function(){t.textContent=lines[i%lines.length];t.classList.remove("swap")},reduce?0:220);
       });
     });
-    if(!reduce&&window.matchMedia("(hover: hover)").matches){
-      var hero=document.querySelector(".hero");
-      hero.addEventListener("pointermove",function(e){
-        var r=orb.getBoundingClientRect();
-        var dx=(e.clientX-(r.left+r.width/2))/r.width, dy=(e.clientY-(r.top+r.height/2))/r.height;
-        dx=Math.max(-1,Math.min(1,dx));dy=Math.max(-1,Math.min(1,dy));
-        orb.style.setProperty("--px",(dx*12).toFixed(1)+"px");
-        orb.style.setProperty("--py",(dy*10).toFixed(1)+"px");
-      });
-      hero.addEventListener("pointerleave",function(){orb.style.setProperty("--px","0px");orb.style.setProperty("--py","0px")});
-    }
   }
 
   // Showcase: steps switch the phone screen; plays on its own until someone picks a step
