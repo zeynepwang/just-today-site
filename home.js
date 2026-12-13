@@ -51,16 +51,26 @@
     }
   }
   var follow=true, ownScroll=0;
-  // Wide screens: the step in the middle of the window is the one shown; no autoplay
+  // Wide screens: the showcase stays pinned while the page scrolls; every STEP_PX of scrolling moves on one step
   var wide=window.matchMedia("(min-width: 760px)"), scrolly=wide.matches;
-  if("IntersectionObserver" in window){
-    var mid=new IntersectionObserver(function(es){
-      if(!scrolly)return;
-      es.forEach(function(e){if(e.isIntersecting){follow=false;show(btns.indexOf(e.target.querySelector("button")));follow=true}});
-    },{rootMargin:"-50% 0px -50% 0px"});
-    btns.forEach(function(b){mid.observe(b.parentNode)});
+  var track=document.querySelector(".track"), stage=document.querySelector(".show"), stepPx=0, stick=0;
+  function layout(){
+    if(!scrolly){track.style.height="";return}
+    stepPx=Math.max(260,Math.round(innerHeight*.45));
+    stick=Math.max(24,Math.round((innerHeight-stage.offsetHeight)/2));
+    track.style.setProperty("--stick",stick+"px");
+    track.style.height=(stage.offsetHeight+stepPx*(btns.length-1)+Math.round(stepPx*.6))+"px";
   }
-  wide.addEventListener("change",function(){scrolly=wide.matches;tick()});
+  function onScroll(){
+    if(!scrolly)return;
+    var n=Math.floor((stick-track.getBoundingClientRect().top)/stepPx+.15);
+    n=Math.max(0,Math.min(btns.length-1,n));
+    if(n!==cur){follow=false;show(n);follow=true}
+  }
+  layout();
+  addEventListener("resize",function(){layout();onScroll()});
+  addEventListener("scroll",onScroll,{passive:true});
+  wide.addEventListener("change",function(){scrolly=wide.matches;layout();tick()});
   function pick(n,scrollStrip){stopped=true;follow=scrollStrip;show(n);follow=true;tick()}
 
   // Swipe the phone screen left or right to go to the next or previous step
@@ -95,7 +105,7 @@
   }
   btns.forEach(function(b,k){
     b.addEventListener("click",function(){
-      if(scrolly){b.parentNode.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});return}
+      if(scrolly){scrollTo({top:scrollY+track.getBoundingClientRect().top-stick+k*stepPx+2,behavior:reduce?"auto":"smooth"});return}
       pick(k,true);
     });
   });
