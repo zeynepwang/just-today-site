@@ -5,29 +5,75 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-zh="Just Today 今天就醬" data-en="Just Today">Just Today 今天就醬</title>
 <meta name="description" content="依今天的心情，安排今天要做的事">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="style.css">
 <script src="lang.js" defer></script>
+<script src="home.js" defer></script>
 </head>
-<body><div class="wrap">
+<body class="home">
+<div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>
+<div class="wrap">
 <header class="top"><a class="brand" href="./"><b>Just Today</b> 今天就醬</a><div class="lang" role="group" aria-label="Language 語言"><button type="button" data-set="zh">中文</button><button type="button" data-set="en">English</button></div></header>
 <main>
 <section class="hero">
-<div class="orb" aria-hidden="true"><span>今天就醬</span></div>
+<button type="button" class="orb rise" style="--d:0"><span class="orb-text" data-l="zh" data-lines="今天就醬|慢慢來|這樣就夠了|先休息一下|你做得很好">今天就醬</span><span class="orb-text" data-l="en" data-lines="Just today|Take it slow|This is enough|Rest a little|You did well">Just today</span><span class="sr"><span data-l="zh">換一句話</span><span data-l="en">Another phrase</span></span></button>
+<p class="hint rise" style="--d:1" aria-hidden="true"><span data-l="zh">點一下圓圈看看</span><span data-l="en">Tap the circle</span></p>
 <div data-l="zh">
-<h1>今天，只想今天的事就好</h1>
-<p class="lead">告訴我你今天的心情，挑幾件想完成的事，剩下的時間我幫你排好</p>
-<span class="soon">即將在 App Store 推出</span>
+<h1 class="rise" style="--d:2">今天，只想今天的事就好</h1>
+<p class="lead rise" style="--d:3">告訴我你今天的心情，挑幾件想完成的事，剩下的時間我幫你排好</p>
+<a class="soon rise" style="--d:4" href="#how">即將在 App Store 推出<span class="arrow" aria-hidden="true">↓</span></a>
 </div>
 <div data-l="en">
-<h1>Just think about today.</h1>
-<p class="lead">Tell us how you feel, pick a few things you'd like to get done, and we'll fit them into your day.</p>
-<span class="soon">Coming soon to the App Store</span>
+<h1 class="rise" style="--d:2">Just think about today.</h1>
+<p class="lead rise" style="--d:3">Tell us how you feel, pick a few things you'd like to get done, and we'll fit them into your day.</p>
+<a class="soon rise" style="--d:4" href="#how">Coming soon to the App Store<span class="arrow" aria-hidden="true">↓</span></a>
 </div>
 </section>
+
 <section class="cards">
-<div class="card"><div data-l="zh"><h3>看心情決定做幾件</h3><p>累的時候少做一點，也沒關係</p></div><div data-l="en"><h3>As much as you feel like</h3><p>Tired today? Do a little less. That's okay.</p></div></div>
-<div class="card"><div data-l="zh"><h3>自動排進空檔</h3><p>避開已經有的行程，幫你排好時間</p></div><div data-l="en"><h3>Fits around your plans</h3><p>Tasks land in the free time between your events.</p></div></div>
-<div class="card"><div data-l="zh"><h3>資料只在你的手機上</h3><p>不用註冊，沒有廣告，也沒有追蹤</p></div><div data-l="en"><h3>Stays on your phone</h3><p>No sign-up, no ads, no tracking.</p></div></div>
+<div class="card reveal" style="--d:0"><span class="ico" aria-hidden="true">☁︎</span><div data-l="zh"><h3>看心情決定做幾件</h3><p>累的時候少做一點，也沒關係</p></div><div data-l="en"><h3>As much as you feel like</h3><p>Tired today? Do a little less. That's okay.</p></div></div>
+<div class="card reveal" style="--d:1"><span class="ico" aria-hidden="true">◷</span><div data-l="zh"><h3>自動排進空檔</h3><p>避開已經有的行程，幫你排好時間</p></div><div data-l="en"><h3>Fits around your plans</h3><p>Tasks land in the free time between your events.</p></div></div>
+<div class="card reveal" style="--d:2"><span class="ico" aria-hidden="true">♡</span><div data-l="zh"><h3>資料只在你的手機上</h3><p>不用註冊，沒有廣告，也沒有追蹤</p></div><div data-l="en"><h3>Stays on your phone</h3><p>No sign-up, no ads, no tracking.</p></div></div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-title">
+<div class="how-head reveal">
+<h2 id="how-title"><span data-l="zh">一天是這樣過的</span><span data-l="en">A day with Just Today</span></h2>
+<p class="lead"><span data-l="zh">點每個步驟，看看那個畫面</span><span data-l="en">Tap a step to see its screen.</span></p>
+</div>
+<div class="show reveal">
+<div class="phone">
+<div class="screens" data-l="zh">
+<img src="img/zh-1.webp" alt="選擇今天心情的畫面" width="600" height="1304" class="on">
+<img src="img/zh-2.webp" alt="選擇今天想完成幾件事的畫面" width="600" height="1304" loading="lazy">
+<img src="img/zh-3.webp" alt="今天的待辦已經排進時間的首頁" width="600" height="1304" loading="lazy">
+<img src="img/zh-4.webp" alt="所有待辦的清單" width="600" height="1304" loading="lazy">
+<img src="img/zh-5.webp" alt="做完今天的事之後出現一句鼓勵的話" width="600" height="1304" loading="lazy">
+<img src="img/zh-6.webp" alt="心情紀錄的月曆" width="600" height="1304" loading="lazy">
+</div>
+<div class="screens" data-l="en">
+<img src="img/en-1.webp" alt="Choosing today's mood" width="600" height="1304" class="on">
+<img src="img/en-2.webp" alt="Choosing how many things to do today" width="600" height="1304" loading="lazy">
+<img src="img/en-3.webp" alt="Today's tasks placed into free time" width="600" height="1304" loading="lazy">
+<img src="img/en-4.webp" alt="The list of all to-dos" width="600" height="1304" loading="lazy">
+<img src="img/en-5.webp" alt="A kind quote after finishing today's tasks" width="600" height="1304" loading="lazy">
+<img src="img/en-6.webp" alt="The mood log calendar" width="600" height="1304" loading="lazy">
+</div>
+</div>
+<ol class="steps">
+<li><button type="button" aria-pressed="true"><b>1</b><span class="txt"><span data-l="zh"><strong>先問問今天的心情</strong>選一個最接近現在的感覺，累了也沒關係</span><span data-l="en"><strong>Start with how you feel</strong>Pick the one closest to right now. Tired is fine too.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b>2</b><span class="txt"><span data-l="zh"><strong>今天想做幾件，由你決定</strong>心情好就多做一點，累了就少一點</span><span data-l="en"><strong>You decide how many</strong>More on good days, fewer on tired ones.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b>3</b><span class="txt"><span data-l="zh"><strong>自動排進今天的空檔</strong>避開行事曆上的行程，幫你排好時間</span><span data-l="en"><strong>Fitted into your free time</strong>It works around your calendar and sets the times.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b>4</b><span class="txt"><span data-l="zh"><strong>所有待辦都在這裡</strong>想到什麼就加進來，不用今天全部做完</span><span data-l="en"><strong>All your to-dos in one place</strong>Add things as they come. No need to finish them all today.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b>5</b><span class="txt"><span data-l="zh"><strong>做完了，給自己一句好話</strong>每做完一件，都值得好好肯定自己</span><span data-l="en"><strong>Done? Here's a kind word</strong>Every finish deserves a little cheer.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b>6</b><span class="txt"><span data-l="zh"><strong>心情和做完的事都記下來</strong>回頭看看這個月，原來走了這麼遠</span><span data-l="en"><strong>Your moods and wins, saved</strong>Look back on the month and see how far you've come.</span></span></button></li>
+</ol>
+</div>
+</section>
+
+<section class="end reveal">
+<p class="end-line"><span data-l="zh">做不完的，就留給明天吧</span><span data-l="en">Whatever's left can wait for tomorrow.</span></p>
+<p class="end-big"><span data-l="zh">今天就醬</span><span data-l="en">Just today.</span></p>
 </section>
 </main>
 <footer><a href="./"><span data-l="zh">首頁</span><span data-l="en">Home</span></a><a href="about/"><span data-l="zh">關於我</span><span data-l="en">About me</span></a><a href="support/"><span data-l="zh">支援</span><span data-l="en">Support</span></a><a href="privacy/"><span data-l="zh">隱私權政策</span><span data-l="en">Privacy Policy</span></a><a href="credits/"><span data-l="zh">授權與致謝</span><span data-l="en">Credits</span></a><span>© 2026 Just Today</span></footer></div></body></html>
