@@ -88,7 +88,7 @@ box-shadow:0 0 0 1.5px #6b6d73,0 0 0 3px #2c2d31,0 34px 60px -28px rgba(40,44,60
 .phone .hw{top:17%;height:4.5%}
 .phone .hw::before,.phone .hw::after{content:"";left:0;height:160%}
 .phone .hw::before{top:260%}.phone .hw::after{top:470%}
-@media (hover:hover){.phone:hover{transform:translateY(-6px) rotate(-1deg)}}
+@media (hover:hover){.phone:hover{transform:translateY(-6px)}}
 .screens{position:relative;width:100%;aspect-ratio:1320/2868;border-radius:calc(var(--w)*.14);overflow:hidden;background:#E9E3EA}
 .screens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
 .screens img.on{opacity:1;transform:none}
