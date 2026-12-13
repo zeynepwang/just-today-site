@@ -41,7 +41,7 @@ transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease}
 @media (min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
 .card{position:relative;background:var(--glass);border-radius:22px;padding:20px 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 border:1px solid rgba(255,255,255,.5);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,background-color .25s ease}
-.card .ico{display:grid;place-items:center;width:40px;height:40px;margin-bottom:12px;border-radius:47% 53% 44% 56%/52% 45% 55% 48%;background:rgba(232,183,172,.55);font-size:18px;
+.card .ico{display:grid;place-items:center;width:44px;height:44px;margin-bottom:12px;border-radius:47% 53% 44% 56%/52% 45% 55% 48%;background:rgba(232,183,172,.55);color:var(--ink);
 transition:transform .4s cubic-bezier(.22,1,.36,1),background-color .25s ease}
 @media (hover:hover){.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.82);box-shadow:0 16px 32px -18px rgba(63,69,88,.35)}
 .card:hover .ico{transform:rotate(-8deg) scale(1.1);background:var(--orb)}}
@@ -125,3 +125,4 @@ transition:background-color .25s ease,border-color .25s ease,transform .2s cubic
 .steps button{height:100%;background:rgba(255,255,255,.35)}
 .phone{--w:min(250px,64vw)}
 }
+.card .ico svg{display:block;width:26px;height:26px}
