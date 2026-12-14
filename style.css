@@ -31,6 +31,8 @@ transition:transform .45s cubic-bezier(.22,1,.36,1)}
 h1{font-size:clamp(26px,6vw,34px);font-weight:500;margin:0 0 12px;line-height:1.4;text-wrap:balance}
 h2{font-size:22px;font-weight:500;margin:40px 0 8px}
 h3{font-size:18px;font-weight:600;margin:28px 0 4px}
+h1.pt{font-size:22px;font-weight:500;margin:40px 0 8px;line-height:1.75}
+h2.s{font-size:18px;font-weight:600;margin:28px 0 4px}
 .lead{color:var(--soft);font-size:17px;margin:0 auto;max-width:30em;text-wrap:pretty}
 .soon{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:10px 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;text-decoration:none;
 transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease}
@@ -45,7 +47,7 @@ border:1px solid rgba(255,255,255,.5);transition:transform .25s cubic-bezier(.22
 transition:transform .4s cubic-bezier(.22,1,.36,1),background-color .25s ease}
 @media (hover:hover){.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.82);box-shadow:0 16px 32px -18px rgba(63,69,88,.35)}
 .card:hover .ico{transform:rotate(-8deg) scale(1.1);background:var(--orb)}}
-.card h3{margin:0 0 6px;font-size:17px}
+.card h2,.card h3{margin:0 0 6px;font-size:17px;font-weight:600;line-height:1.75}
 .card p{margin:0;color:var(--soft);font-size:15px}
 .doc{background:var(--glass);border-radius:24px;padding:8px 24px 28px;margin-top:24px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .doc ul{padding-left:1.2em;margin:6px 0}

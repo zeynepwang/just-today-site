@@ -1,0 +1,35 @@
+# Just Today 今天就醬
+
+> A gentle daily planner app for iPhone. Each day it asks how you feel and how many things you want to do, then picks a few tasks and fits them into the free time in your calendar. Unfinished tasks quietly move to later, with no red badges, streaks or guilt. Free, no account, no ads; data stays on the phone. Available in Traditional Chinese and English.
+
+溫柔的 iPhone 待辦清單 App。每天先問你的心情和今天想做幾件，再挑出幾件事，排進行事曆的空檔。沒做完的事會默默往後挪，沒有紅字、沒有連續天數、不會讓你有罪惡感。免費、不用註冊、沒有廣告，資料只存在手機裡。有繁體中文和英文。
+
+## What it does
+
+- Asks your mood and how many tasks you want today (zero is allowed)
+- Fits tasks into free time between iPhone Calendar events, leaving breaks in between
+- Imports iPhone Reminders; checking a task off also completes it in Reminders
+- Starred tasks and tasks due today are planned first
+- A kind word when you finish; unfinished tasks move to later without overdue warnings
+- Mood log of recent moods and finished tasks
+- Home Screen widgets showing today's progress and what's next
+- Three color themes (Mist, Matcha, Moonlight)
+
+## Who it is for
+
+- Freelancers and remote workers with many small tasks
+- Parents and primary caregivers who are always on call
+- People who are hard on themselves and feel anxious about long lists
+- People who fill every gap with tasks and need permission to stop
+- People building habits like reading or exercise, without streak pressure
+
+## Pages
+
+- [Home](https://justtoday.happypoopyland.com/): overview and screenshots
+- [FAQ & Support](https://justtoday.happypoopyland.com/support/): data storage, syncing, deleting data, pricing, contact
+- [Privacy Policy](https://justtoday.happypoopyland.com/privacy/): what is stored and what is not
+- [About](https://justtoday.happypoopyland.com/about/): the independent developer in Taiwan behind the app
+
+## Contact
+
+hello@happypoopyland.com

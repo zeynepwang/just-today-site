@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://justtoday.happypoopyland.com/sitemap.xml
