@@ -181,27 +181,30 @@
     });
   });
 
-  // Wide screens: drag or swipe the card sideways
-  var startX=null, dx=0, pid=null;
-  rail.addEventListener("pointerdown",function(e){
-    if(!wide||e.button>0)return;
-    startX=e.clientX;dx=0;pid=e.pointerId;
-  });
+  // Wide screens: two-finger swipe on a trackpad (or a sideways wheel) moves to the next card
+  var acc=0, locked=false, quiet=null;
+  rail.parentNode.addEventListener("wheel",function(e){
+    if(!wide||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+    e.preventDefault();
+    clearTimeout(quiet);quiet=setTimeout(function(){locked=false;acc=0},180);
+    if(locked)return;
+    acc+=e.deltaX;
+    if(Math.abs(acc)>40){go(cur+(acc>0?1:-1));locked=true;acc=0}
+  },{passive:false});
+
+  // Touch screens wide enough for this layout: swipe with a finger
+  var startX=null, dx=0;
+  rail.addEventListener("pointerdown",function(e){if(wide&&e.pointerType==="touch"){startX=e.clientX;dx=0}});
   rail.addEventListener("pointermove",function(e){
-    if(startX===null||e.pointerId!==pid)return;
+    if(startX===null)return;
     dx=e.clientX-startX;
-    if(Math.abs(dx)>6&&!rail.classList.contains("drag")){rail.classList.add("drag");try{rail.setPointerCapture(pid)}catch(_){}}
-    if(rail.classList.contains("drag")){
-      var edge=(cur===0&&dx>0)||(cur===cards.length-1&&dx<0);
-      place(edge?dx*.3:dx);
-    }
+    var edge=(cur===0&&dx>0)||(cur===cards.length-1&&dx<0);
+    rail.classList.add("drag");place(edge?dx*.3:dx);
   });
   function end(){
     if(startX===null)return;
-    var dragged=rail.classList.contains("drag");
     rail.classList.remove("drag");startX=null;
-    if(!dragged)return;
-    if(dx<-60)go(cur+1);else if(dx>60)go(cur-1);else go(cur);
+    if(dx<-50)go(cur+1);else if(dx>50)go(cur-1);else go(cur);
   }
   rail.addEventListener("pointerup",end);
   rail.addEventListener("pointercancel",end);
