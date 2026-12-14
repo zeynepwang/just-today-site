@@ -131,13 +131,13 @@ transition:background-color .25s ease,border-color .25s ease,transform .2s cubic
 @media (max-width:759px){.who-stage{position:sticky;top:var(--stick,12px)}}
 @media (min-width:760px){
 .who-stage{width:min(900px,calc(100vw - 44px));margin-left:50%;transform:translateX(-50%)}
-.who-tabs{justify-content:center;gap:36px;overflow:visible}
+.who-tabs{justify-content:safe center;gap:clamp(20px,3vw,36px)}
 .who-tabs button{font-size:16px}
 .who-view{border-radius:28px}
 .who-rail{gap:24px;touch-action:pan-y;cursor:grab;user-select:none}
 .who-rail.drag{cursor:grabbing;transition:none}
-.who-card{width:calc(100% - 140px);flex-direction:row;align-items:center;gap:44px;padding:36px 44px;border-radius:28px}
-.who-art{flex:none;width:260px;margin:0}
+.who-card{width:calc(100% - clamp(72px,10vw,140px));flex-direction:row;align-items:center;gap:clamp(24px,3.5vw,44px);padding:36px clamp(26px,3.5vw,44px);border-radius:28px}
+.who-art{flex:none;width:clamp(180px,24vw,260px);margin:0}
 .who-pain{font-size:21px}
 .who-card li{font-size:16px}
 }
