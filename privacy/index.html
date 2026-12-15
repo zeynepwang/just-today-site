@@ -24,7 +24,7 @@
 <main class="doc">
 <div data-l="zh">
 <h1 class="pt">隱私權政策</h1>
-<p class="muted">最後更新：2026 年 12 月 12 日</p>
+<p class="muted">最後更新：2026 年 12 月 15 日</p>
 <p>「Just Today 今天就醬」是一個幫你安排今天要做的事的 App。我們的原則很簡單：<strong>你的資料只留在你的手機上。</strong></p>
 <h2 class="s">我們存了什麼</h2>
 <p>以下資料只存在你手機裡，不會傳到我們這裡（我們沒有伺服器）：</p>
@@ -46,11 +46,28 @@
 <h2 class="s">連接 Google 時</h2>
 <p>只有在你自己按下「連結」時，App 才會連到 Google，並且只做這些事：</p>
 <ul>
-<li>讀取你的 Google Tasks 待辦，在你打勾時把那件標成完成或未完成</li>
-<li>讀取你 Google 日曆上今天的行程（標題和時間），用來避開已有行程</li>
+<li>讀取你的 Google Tasks 待辦（名稱、備註、日期、所在清單和完成狀態），顯示在 App 裡並幫你排進今天</li>
+<li>你在 App 裡打勾、修改（名稱、日期、清單）或刪除 Google 待辦時，Google Tasks 那邊也會一起更新</li>
+<li>讀取你 Google 日曆上今天的行程（標題和時間），用來避開已有行程，不會修改你的日曆</li>
 </ul>
 <p>Google 的登入憑證存在手機的安全儲存區（iOS 鑰匙圈），只在這支手機上有效。</p>
-<p>「Just Today 今天就醬」使用從 Google API 取得的資料時，會遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服務使用者資料政策</a>，包括其中的「有限使用」規定：這些資料只用來在 App 裡顯示和安排你今天的事，不會傳給任何人、不用於廣告，也不會由人工閱讀。</p>
+<p>「Just Today 今天就醬」使用從 Google API 取得的資料時，會遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服務使用者資料政策</a>，包括其中的「有限使用」規定：這些資料只用來在 App 裡顯示和安排你今天的事，不會傳給任何人、不用於廣告，也不會由人工閱讀。這些資料也不會用來開發、改進或訓練任何 AI 或機器學習模型。</p>
+<h2 class="s">怎麼保護你的資料</h2>
+<p>以下的安全措施用來保護你的資料，包括從 Google 取得的待辦和行程：</p>
+<ul>
+<li><b>傳輸加密</b>：App 和 Google 之間的連線都用 HTTPS（TLS）加密，資料直接在你的手機和 Google 之間傳送，不經過我們或其他人的伺服器</li>
+<li><b>登入憑證加密</b>：Google 的登入憑證加密存在 iOS 鑰匙圈，只有手機解鎖時才能讀取，也不會轉移到其他裝置</li>
+<li><b>手機上的資料加密</b>：待辦和行程存在 App 自己的儲存空間，其他 App 讀不到，手機設了密碼後，iOS 會把這些資料加密</li>
+<li><b>不經手密碼</b>：你在 Google 自己的登入頁面登入，App 看不到也不會儲存你的 Google 密碼</li>
+<li><b>只拿需要的權限</b>：日曆只有讀取權限，你隨時可以撤銷授權</li>
+<li><b>我們看不到</b>：我們沒有伺服器，也沒有任何人能從遠端讀取你的資料</li>
+</ul>
+<h2 class="s">Google 資料保留多久</h2>
+<ul>
+<li>待辦：留在手機上，直到你完成、刪除或中斷連結</li>
+<li>日曆行程：只存當天的，下次同步時換成新的，中斷連結時刪除</li>
+<li>做完的待辦名稱：留在「心情紀錄」最多 30 天，中斷連結後也會留到期滿，要馬上刪掉可以用「清除所有資料」</li>
+</ul>
 <h2 class="s">我們不做的事</h2>
 <ul>
 <li>沒有帳號、不需要註冊</li>
@@ -61,7 +78,7 @@
 <ul>
 <li>設定 →「清除所有資料」：刪除手機上的所有資料，並撤銷 Google 授權</li>
 <li>設定 → 連接其他程式 → Google →「已連結」：只跟 Google 斷開</li>
-<li>刪除 App 也會刪除 App 的資料</li>
+<li>刪除 App 也會刪除 App 的資料，要一起撤銷 Google 授權，請先在 App 裡中斷連結</li>
 <li>你也可以到 Google 帳戶的「第三方存取權」移除「Just Today 今天就醬」</li>
 </ul>
 <h2 class="s">兒童</h2>
@@ -73,7 +90,7 @@
 </div>
 <div data-l="en">
 <h1 class="pt">Privacy Policy</h1>
-<p class="muted">Last updated: December 12, 2026</p>
+<p class="muted">Last updated: December 15, 2026</p>
 <p>Just Today helps you plan what to do today. Our rule is simple: <strong>your data stays on your phone.</strong></p>
 <h2 class="s">What is stored</h2>
 <p>The following is stored only on your device. It is never sent to us; we have no servers.</p>
@@ -95,11 +112,28 @@
 <h2 class="s">When you connect Google</h2>
 <p>The app connects to Google only after you tap "Connect". It then does only these things:</p>
 <ul>
-<li>Reads your Google Tasks, and marks a task done or not done when you check it</li>
-<li>Reads today's events on your Google Calendar (title and time) so it can plan around them</li>
+<li>Reads your Google Tasks (title, notes, date, list and completion status) to show them in the app and plan them into your day</li>
+<li>When you check, edit (title, date or list) or delete a Google task in the app, Google Tasks is updated too</li>
+<li>Reads today's events on your Google Calendar (title and time) so it can plan around them. It never changes your calendar.</li>
 </ul>
 <p>Your Google sign-in credentials are kept in your device's secure storage (the iOS Keychain) and work only on this device.</p>
-<p>Just Today's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. This data is used only to show and plan your day inside the app. It is not transferred to anyone, not used for advertising, and not read by humans.</p>
+<p>Just Today's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. This data is used only to show and plan your day inside the app. It is not transferred to anyone, not used for advertising, and not read by humans. This data, including data from Google Workspace APIs, is never used to develop, improve or train any AI or machine learning models.</p>
+<h2 class="s">How we protect your data</h2>
+<p>Security procedures are in place to protect the confidentiality of your data, including the tasks and events received from Google:</p>
+<ul>
+<li><b>Encryption in transit</b>: All connections between the app and Google are encrypted with HTTPS (TLS). Data travels directly between your phone and Google, never through our servers or anyone else's.</li>
+<li><b>Encrypted credentials</b>: Your Google sign-in credentials (access tokens) are encrypted in the iOS Keychain. They can be read only while your phone is unlocked and do not move to another device.</li>
+<li><b>Encryption on your phone</b>: Tasks and events are kept in the app's own storage, which other apps cannot read. When your phone has a passcode, iOS encrypts this data.</li>
+<li><b>We never handle your password</b>: You sign in on Google's own page. The app never sees or stores your Google password.</li>
+<li><b>Only the access we need</b>: Calendar access is read-only, and you can revoke access at any time.</li>
+<li><b>We can't see your data</b>: We have no servers, and no one can read your data remotely.</li>
+</ul>
+<h2 class="s">How long Google data is kept</h2>
+<ul>
+<li>Tasks: kept on your phone until you finish them, delete them or disconnect Google.</li>
+<li>Calendar events: only one day's events are kept. They are replaced at the next sync and deleted when you disconnect.</li>
+<li>Names of finished tasks: kept in the Mood log for up to 30 days, even after you disconnect. To delete them right away, use "Erase all data".</li>
+</ul>
 <h2 class="s">What we don't do</h2>
 <ul>
 <li>No accounts and no sign-up</li>
@@ -110,7 +144,7 @@
 <ul>
 <li><strong>Settings → Erase all data</strong> deletes everything on the device and revokes Google access.</li>
 <li><strong>Settings → Connect other apps → Google → Connected</strong> disconnects Google only.</li>
-<li>Deleting the app also deletes its data.</li>
+<li>Deleting the app also deletes its data. To revoke Google access as well, disconnect Google in the app first.</li>
 <li>You can also remove Just Today under "Third-party access" in your Google Account.</li>
 </ul>
 <h2 class="s">Children</h2>
