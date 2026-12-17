@@ -25,6 +25,7 @@
 
 ## Pages
 
+- [App Store](https://apps.apple.com/app/id6845843066): free download for iPhone
 - [Home](https://justtoday.happypoopyland.com/): overview and screenshots
 - [FAQ & Support](https://justtoday.happypoopyland.com/support/): data storage, syncing, deleting data, pricing, contact
 - [Privacy Policy](https://justtoday.happypoopyland.com/privacy/): what is stored and what is not
