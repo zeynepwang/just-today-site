@@ -37,7 +37,7 @@ h2.s{font-size:18px;font-weight:600;margin:28px 0 4px}
 .soon{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:10px 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;text-decoration:none;
 transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease}
 .soon .arrow{display:inline-block;transition:transform .2s cubic-bezier(.22,1,.36,1)}
-@media (hover:hover){.soon:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(63,69,88,.6)}.soon:hover .arrow{transform:translateY(3px)}}
+@media (hover:hover){.soon:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(63,69,88,.6)}.soon:hover .arrow{transform:translateX(3px)}}
 .soon:active{transform:scale(.97)}
 .cards{display:grid;gap:14px;margin-top:40px}
 @media (min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
